@@ -14,10 +14,7 @@ else {
     $url = "../models/add/add-Cotisation-post.php";
 }
 
-# Selection Des données des membres
-$statut=0;
-$getType = $connexion->prepare("SELECT * FROM `type_cotisation` WHERE type_cotisation.statut=?;");
-$getType->execute([$statut]);
-# Selection des touts les colis non encore embarquer
-$getData = $connexion->prepare("SELECT `cotisation`.*, type_cotisation.description as TypeDescription FROM `cotisation`,`type_cotisation` WHERE cotisation.type=type_cotisation.id AND cotisation.statut=?;");
+$statut= 0; 
+# Selection des tous les mouvements de caisse 
+$getData = $connexion->prepare("SELECT * FROM `mouvement` WHERE statut=?;");
 $getData->execute([$statut]);

@@ -48,10 +48,7 @@
   <header class="fixed inset-x-0 top-0 z-50 border-b border-gray-200/60 bg-white/80 backdrop-blur dark:border-white/10 dark:bg-darkbrand-900/70">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
       <a href="#accueil" class="group flex items-center gap-2">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-soft">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
-            <path d="M10 2a7 7 0 0 0-7 7v4.586l-1.707 1.707A1 1 0 0 0 2 17h20a1 1 0 0 0 .707-1.707L21 13.586V9a7 7 0 0 0-7-7h-4Z"/>
-          </svg>
+        <img src="img/logo.jpg" class="h-5 w-5" alt="">
         </span>
         <div>
           <p class="text-sm font-semibold leading-4">Trusflash_Construction</p>
@@ -72,7 +69,7 @@
           <svg id="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4 dark:hidden"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
           <span class="hidden sm:inline">Thème</span>
         </button>
-        <a href="#" class="hidden rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-brand-700 md:inline-block">Se connecter</a>
+        <a href="login.php" class="hidden rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-brand-700 md:inline-block">Se connecter</a>
         <button class="inline-flex rounded-xl border border-brand-600/30 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 dark:text-brand-300 dark:hover:bg-darkbrand-800 md:hidden" id="menuBtn">Menu</button>
       </div>
     </div>

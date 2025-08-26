@@ -5,15 +5,15 @@ include '../../connexion/connexion.php';
 if (isset($_GET['id']) && !empty($_GET['id'])) {
     $id = $_GET['id'];
     $supprimer = 1;
-    $req = $connexion->prepare("UPDATE `adhesion` SET statut=? WHERE id=?");
+    $req = $pdo->prepare("UPDATE `users` SET statut=? WHERE id=?");
     $resultat = $req->execute([$supprimer, $id]);
     if ($resultat == true) {
-        $_SESSION['msg'] = "La suppression d'une adhesion a été effectuer avec succès!";
-        header('location:../../views/adhesion.php');
+        $_SESSION['msg'] = "La suppression d'une utilisateur a été effectuer avec succès!";
+        header('location:../../views/user.php');
     }else{
          $_SESSION['msg'] = "Echec suppression ";
-        header('location:../../views/adhesion.php');
+        header('location:../../views/user.php');
     }
 } else {
-    header('location:../../views/adhesion.php');
+    header('location:../../views/user.php');
 }

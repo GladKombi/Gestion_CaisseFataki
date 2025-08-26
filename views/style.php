@@ -43,23 +43,38 @@
   }
 
   /* Styles personnalisés pour Select2 afin qu'il s'intègre avec Tailwind */
-    .select2-container--default .select2-selection--single {
-        @apply p-2 border rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white h-auto; /* Ajuste le padding, la bordure et les couleurs */
-    }
-    .select2-container--default .select2-selection--single .select2-selection__arrow b {
-        @apply border-t-gray-700 dark:border-t-gray-200; /* Couleur de la flèche */
-    }
-    .select2-container--default .select2-dropdown {
-        @apply border rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700; /* Fond du dropdown */
-    }
-    .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
-        @apply bg-primary text-white; /* Couleur de survol des options */
-    }
-    .select2-container--default .select2-results__option {
-        @apply text-gray-800 dark:text-white; /* Couleur du texte des options */
-    }
-    .select2-search--dropdown .select2-search__field {
-        @apply p-2 border rounded border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white; /* Champ de recherche dans le dropdown */
-    }
+  .select2-container--default .select2-selection--single {
+    @apply p-2 border rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white h-auto;
+    /* Ajuste le padding, la bordure et les couleurs */
+  }
+
+  .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    @apply border-t-gray-700 dark:border-t-gray-200;
+    /* Couleur de la flèche */
+  }
+
+  .select2-container--default .select2-dropdown {
+    @apply border rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700;
+    /* Fond du dropdown */
+  }
+
+  .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    @apply bg-primary text-white;
+    /* Couleur de survol des options */
+  }
+
+  .select2-container--default .select2-results__option {
+    @apply text-gray-800 dark:text-white;
+    /* Couleur du texte des options */
+  }
+
+  .select2-search--dropdown .select2-search__field {
+    @apply p-2 border rounded border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white;
+    /* Champ de recherche dans le dropdown */
+  }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2e7u3uVd4vS8m8s0IeL+Vz3t5K1l/fB3o/C5O7C8w0+W9H1l5P8Lq4J5q1A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">

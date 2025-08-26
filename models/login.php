@@ -1,41 +1,44 @@
 <?php
-include('../connexion/connexion.php');
-if (isset($_POST['connect'])) {
-    $username = htmlspecialchars($_POST['username']);
-    $password = htmlspecialchars($_POST['password']);
+include '../connexion/connexion.php';
 
-    $fonction = $_GET['fonction'];
-    if ($fonction == 'membre') {
-        $req = $connexion->prepare("SELECT * FROM membre  WHERE email=? and pwd=?");
-        $req->execute(array($username, $password));
-        if ($_identifiant = $req->fetch()) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Récupération des données du formulaire
+    $email = trim($_POST['email']);
+    $password = trim($_POST['password']);
 
-            $_SESSION['iduser'] = $_identifiant['id'];
-            $_SESSION['fonction'] = $fonction;
-            $_SESSION['nom'] = $_identifiant['nom'];
-            $_SESSION['postnom'] = $_identifiant['postnom'];
-            $_SESSION['prenom'] = $_identifiant['prenom'];
-            $_SESSION['email'] = $_identifiant['email'];
-            $_SESSION['photo'] = $_identifiant['photo'];
-            $_SESSION['adresse'] = $_identifiant['adresse'];
-            header("location:../views/dashboard-membre.php");
-        } else {
-            $_SESSION['msg'] = "username or password incorrect";
-            header("location:../index.php");
-        }
-    } else {
-        $req = $connexion->prepare("SELECT * FROM users  WHERE username=? and password=?");
-        $req->execute(array($username, $password));
-        if ($_identifiant = $req->fetch()) {
-            $_SESSION['iduser'] = $_identifiant['id'];
-            $_SESSION['fonction'] = $_identifiant['fonction'];
-            $_SESSION['nom'] = $_identifiant['nom'];
-            $_SESSION['postnom'] = $_identifiant['postnom'];
-            $_SESSION['prenom'] = $_identifiant['prenom'];
-            header("location:../views/home.php");
-        } else {
-            $_SESSION['msg'] = "username or password incorrect";
-            header("location:../index.php");
-        }
+    // Validation des entrées
+    if (empty($email) || empty($password)) {
+        $_SESSION['msg'] = "L'email et le mot de passe sont obligatoires.";
+        header("Location: ../login.php");
+        exit();
     }
+
+    // Préparation de la requête pour récupérer l'utilisateur
+    $query = "SELECT * FROM users WHERE mail = :email";
+    $stmt = $pdo->prepare($query);
+    $stmt->bindParam(':email', $email);
+    $stmt->execute();
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    $pwd = $user['pwd'];
+
+    // Vérification de l'utilisateur et du mot de passe
+    # if ($user && password_verify($password, $user['pwd']))
+    if ($password == $pwd) {
+        // Informations de l'utilisateur stockées dans la session
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['user_nom'] = $user['nom'];
+        $_SESSION['user_fonction'] = $user['fonction'];
+
+        // Redirection vers la page d'accueil ou tableau de bord
+        header("Location: ../views/home.php");
+        exit();
+    } else {
+        $_SESSION['msg'] = "Identifiants invalides.";
+        header("Location: ../login.php");
+        exit();
+    }
+} else {
+    $_SESSION['msg'] = "Méthode de requête invalide.";
+    header("Location: ../login.php");
+    exit();
 }
